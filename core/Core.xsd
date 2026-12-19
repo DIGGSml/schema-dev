@@ -6965,42 +6965,19 @@
     <!-- GROUP ELEMENTS                                                         -->
     <!-- ================================================================================== -->
 
-    <element name="SamplingFeatureGroup" substitutionGroup="diggs:AbstractGroup"
+    <element name="SamplingFeatureGroup" substitutionGroup="diggs:AbstractSamplingFeatureGroup"
         type="diggs:SamplingFeatureGroupType">
         <annotation>
-            <appinfo>
-                <diggs:deprecated since="3.1.0" note="a concrete group substituting diggs:AbstractSamplingFeatureGroup, whose members cite it through diggs:samplingFeatureGroupRef"/>
-            </appinfo>
             <documentation>
-                DEPRECATED. Use a concrete group substituting diggs:AbstractSamplingFeatureGroup,
-                whose members cite the group through samplingFeatureGroupRef. A feature that
-                references associated sampling features within a group.
+                A generic group whose members are sampling features. A member joins by carrying
+                diggs:samplingFeatureGroupRef. The group holds no references to its members. Use a
+                specialized group, for example diggs:BoreholeSoundingPair, where one applies.
             </documentation>
         </annotation>
     </element>
     <complexType name="SamplingFeatureGroupType">
-        <annotation>
-            <appinfo>
-                <diggs:deprecated since="3.1.0" note="a type deriving from diggs:AbstractSamplingFeatureGroupType"/>
-            </appinfo>
-            <documentation>
-                DEPRECATED. Use a type deriving from diggs:AbstractSamplingFeatureGroupType. Type
-                for a group of associated sampling features.
-            </documentation>
-        </annotation>
         <complexContent>
-            <extension base="diggs:AbstractGroupType">
-                <choice>
-                    <element maxOccurs="unbounded" ref="diggs:samplingFeatureRef" minOccurs="1">
-                        <annotation>
-                            <documentation>
-                                A sampling feature that is a member of the group. Repeat for each
-                                member.
-                            </documentation>
-                        </annotation>
-                    </element>
-                </choice>
-            </extension>
+            <extension base="diggs:AbstractSamplingFeatureGroupType"/>
         </complexContent>
     </complexType>
     <element name="BoreholeSoundingPair" substitutionGroup="diggs:AbstractSamplingFeatureGroup"
@@ -7038,6 +7015,24 @@
                     </element>
                 </sequence>
             </extension>
+        </complexContent>
+    </complexType>
+    <element name="MultiTransect" substitutionGroup="diggs:AbstractSamplingFeatureGroup"
+        type="diggs:MultiTransectType">
+        <annotation>
+            <documentation>
+                The transects of one survey that are interpreted together, for example the
+                tracklines of a geophysical survey whose data are processed as a set to build a
+                single interpretation. The transects, diggs:Transect or diggs:GP_Trackline, stay
+                distinct features, each with its own location and results. Membership is declared
+                by the members: each carries a diggs:samplingFeatureGroupRef that points at this
+                feature, and this feature holds no references to them.
+            </documentation>
+        </annotation>
+    </element>
+    <complexType name="MultiTransectType">
+        <complexContent>
+            <extension base="diggs:AbstractSamplingFeatureGroupType"/>
         </complexContent>
     </complexType>
     <complexType name="GroupPropertyType">
